@@ -4,5 +4,4 @@ __pycache__/
 .pytest_cache/
 sale_state.json
 sale_state.json.tmp
-DECISIONS.md
-DEMO.md
+.streamlit/

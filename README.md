@@ -28,6 +28,25 @@ Scripted walkthrough of every flow and every rejection:
 bash scripts/demo.sh
 ```
 
+### Streamlit frontend (optional)
+
+With the backend running, in a second terminal:
+
+```bash
+.venv/bin/streamlit run frontend/streamlit_app.py     # http://localhost:8501
+```
+
+A bare UI: user switcher, catalog table, admin setup form, reserve form, and
+per-reservation purchase/cancel buttons. It is a **client only** — no stock
+state, no rules. It renders whatever the engine decides, `403`s included, so the
+enforcement stays visible rather than being hidden behind a disabled button.
+
+Verify the integration without a browser:
+
+```bash
+.venv/bin/python scripts/smoke_frontend.py            # 19 checks
+```
+
 ## Tests
 
 ```bash
@@ -157,7 +176,8 @@ DESIGN.md.
 | file | contents |
 |---|---|
 | [DELIVERABLES.md](DELIVERABLES.md) | spec §7 checklist — start here |
-| [DECISIONS.md](DECISIONS.md) | every choice, the alternatives, and the walkthrough runbook |
+| [DEMO.md](DEMO.md) | walkthrough cheat sheet — commands and what to say |
+| [DECISIONS.md](DECISIONS.md) | every choice, the alternatives, and why |
 | [DESIGN.md](DESIGN.md) | class diagram, concurrency rationale, tradeoffs |
 | [SCHEMA.md](SCHEMA.md) | entities, invariant, state machine, snapshot format |
 | [PRD.md](PRD.md) | roles, user stories, acceptance criteria |

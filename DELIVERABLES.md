@@ -8,6 +8,7 @@ Start here. Every item the challenge asks for, and where it lives.
 | 7.2 | Data schema | [SCHEMA.md](SCHEMA.md) | ✅ |
 | 7.3 | Interface summary | [README.md](README.md#interface) + live Swagger at `/docs` | ✅ |
 | 7.4 | Working implementation | `app/` — `uvicorn app.main:app --workers 1` | ✅ |
+| — | Streamlit frontend (extra) | `frontend/streamlit_app.py` | ✅ |
 | 7.5 | Unit tests incl. oversell prevention | `tests/` — 82 passing | ✅ |
 | 7.6 | AI usage review (in-person) | [README.md](README.md#ai-usage) | ✅ prepared |
 
@@ -29,16 +30,22 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/uvicorn app.main:app --workers 1    # http://127.0.0.1:8000
 .venv/bin/pytest                              # 82 passing
 bash scripts/demo.sh                          # 21 scripted checks, live
+
+.venv/bin/streamlit run frontend/streamlit_app.py   # http://localhost:8501
+.venv/bin/python scripts/smoke_frontend.py          # 19 client checks
 ```
 
 Single worker is required — state is in-memory and per-process.
 
-Three demo surfaces, in the order worth showing them:
+Four demo surfaces, in the order worth showing them:
 
 1. `bash scripts/demo.sh` — 21 checks covering every flow and every rejection.
-2. `/docs` — Swagger, admin and customer routes as separate sections, headers
-   settable per request.
-3. `pytest -m api` — spec §3 rules encoded as assertions.
+2. **Streamlit UI** — the visual walkthrough: watch `available` / `reserved` /
+   `sold` move, and see 403s rendered rather than hidden.
+3. `/docs` — Swagger, admin and customer routes as separate sections, headers
+   settable per request. Best for authorization, since the header is the only
+   variable.
+4. `pytest -m api` — spec §3 rules encoded as assertions.
 
 ## Functional requirements (§4)
 
@@ -90,6 +97,10 @@ correct locked.
 - [x] each suite passes in isolation (`-m unit`, `-m service`, `-m api`)
 - [x] negative control stable across 5 consecutive runs
 - [x] `scripts/demo.sh` — 21/21 against a live server
+- [x] `scripts/smoke_frontend.py` — 19/19 frontend client against a live server
+- [x] Streamlit UI driven end-to-end headlessly (create → reserve → purchase →
+      cancel, plus `FORBIDDEN` / `ROLE_MISMATCH` / `NOT_RESERVATION_OWNER`);
+      no backend file changed to accommodate it
 - [x] restart round-trip: `sold`/`available` and absolute `expires_at` survive
 - [x] both Mermaid blocks use ```` ```mermaid ```` fences
 
