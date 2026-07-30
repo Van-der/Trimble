@@ -11,6 +11,9 @@ Start here. Every item the challenge asks for, and where it lives.
 | 7.5 | Unit tests incl. oversell prevention | `tests/` — 82 passing | ✅ |
 | 7.6 | AI usage review (in-person) | [README.md](README.md#ai-usage) | ✅ prepared |
 
+Design rationale, rejected alternatives, and a step-by-step walkthrough script:
+**[DECISIONS.md](DECISIONS.md)**.
+
 ## Mermaid diagrams
 
 | diagram | file | renders |

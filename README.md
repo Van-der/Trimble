@@ -157,6 +157,7 @@ DESIGN.md.
 | file | contents |
 |---|---|
 | [DELIVERABLES.md](DELIVERABLES.md) | spec §7 checklist — start here |
+| [DECISIONS.md](DECISIONS.md) | every choice, the alternatives, and the walkthrough runbook |
 | [DESIGN.md](DESIGN.md) | class diagram, concurrency rationale, tradeoffs |
 | [SCHEMA.md](SCHEMA.md) | entities, invariant, state machine, snapshot format |
 | [PRD.md](PRD.md) | roles, user stories, acceptance criteria |
